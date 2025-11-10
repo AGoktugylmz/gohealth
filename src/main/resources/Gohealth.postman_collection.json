@@ -1,0 +1,3580 @@
+{
+	"info": {
+		"_postman_id": "4a54131b-c296-40ce-877d-5275f0083840",
+		"name": "Gohealth",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "7821151"
+	},
+	"item": [
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Users",
+					"item": [
+						{
+							"name": "List",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const response = JSON.parse(responseBody);",
+											"if (response.items.length > 0) {",
+											"    pm.collectionVariables.set(\"selected_user_id\", response.items[0].id);",
+											"}",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base}}/admin/users",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"users"
+									],
+									"query": [
+										{
+											"key": "roles",
+											"value": "USER,ADMIN,CONSULTANT",
+											"disabled": true
+										},
+										{
+											"key": "genders",
+											"value": "MALE,FEMALE",
+											"disabled": true
+										},
+										{
+											"key": "birthDateStart",
+											"value": "1983-11-16",
+											"disabled": true
+										},
+										{
+											"key": "birthDateEnd",
+											"value": "1983-11-16",
+											"disabled": true
+										},
+										{
+											"key": "createdAtEnd",
+											"value": "2022-10-01T23:48",
+											"disabled": true
+										},
+										{
+											"key": "createdAtStart",
+											"value": "2022-10-01T23:46",
+											"disabled": true
+										},
+										{
+											"key": "isEmailActivated",
+											"value": "true",
+											"disabled": true
+										},
+										{
+											"key": "isBlocked",
+											"value": "false",
+											"disabled": true
+										},
+										{
+											"key": "isAvatar",
+											"value": "true",
+											"disabled": true
+										},
+										{
+											"key": "q",
+											"value": "e",
+											"disabled": true
+										},
+										{
+											"key": "size",
+											"value": "10",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "sortBy",
+											"value": "email",
+											"disabled": true
+										},
+										{
+											"key": "sort",
+											"value": "asc",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const locationParts = pm.response.headers.get('Location').split('/');",
+											"pm.collectionVariables.set(\"last_created_user_id\", locationParts[locationParts.length - 1]);",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"roles\": [\"USER\"],\n    \"email\": \"user@example.com\",\n    \"password\": \"Secret1.\",\n    \"passwordConfirm\": \"Secret1.\",\n    \"title\": \"Dr.\",\n    \"name\": \"John\",\n    \"lastName\": \"DOE\",\n    \"gender\": \"MALE\",\n    \"birthDate\": \"1983-11-16\",\n    \"isEmailActivated\": true,\n    \"isBlocked\": false\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base}}/admin/users",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"users"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Show",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base}}/admin/users/{{last_created_user_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"users",
+										"{{last_created_user_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"roles\": [\"USER\"],\n    \"email\": \"user@example.com\",\n    \"password\": \"Secret1.\",\n    \"passwordConfirm\": \"Secret1.\",\n    \"title\": \"Dr.\",\n    \"name\": \"John\",\n    \"lastName\": \"DOE\",\n    \"gender\": \"MALE\",\n    \"birthDate\": \"1983-11-16\",\n    \"isEmailActivated\": true,\n    \"isGsmActivated\": true,\n    \"isBlocked\": false\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base}}/admin/users/{{last_created_user_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"users",
+										"{{last_created_user_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Avatar",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "file",
+											"type": "file",
+											"src": "/Users/mews/Downloads/avatar.jpg"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base}}/admin/users/{{last_created_user_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"users",
+										"{{last_created_user_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete avatar",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base}}/admin/users/{{last_created_user_id}}/avatar",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"users",
+										"{{last_created_user_id}}",
+										"avatar"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Resend activation e-mail",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{base}}/admin/users/{{last_created_user_id}}/resend-activation",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"users",
+										"{{last_created_user_id}}",
+										"resend-activation"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base}}/admin/users/{{last_created_user_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"users",
+										"{{last_created_user_id}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Cities",
+					"item": [
+						{
+							"name": "List",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const response = JSON.parse(responseBody);",
+											"pm.collectionVariables.set(\"selected_city_id\", response.items[0].id);",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{base}}/admin/cities",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"cities"
+									],
+									"query": [
+										{
+											"key": "q",
+											"value": "Ad",
+											"disabled": true
+										},
+										{
+											"key": "size",
+											"value": "20",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "sortBy",
+											"value": "name",
+											"disabled": true
+										},
+										{
+											"key": "sort",
+											"value": "asc",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const locationParts = pm.response.headers.get('Location').split('/');",
+											"pm.collectionVariables.set(\"selected_city_id\", locationParts[locationParts.length - 1]);",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"NEW CITY\",\n    \"code\": \"001\"\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base}}/admin/cities",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"cities"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Show",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base}}/admin/cities/{{selected_city_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"cities",
+										"{{selected_city_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"ADANA\",\n    \"code\": \"01\"\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base}}/admin/cities/{{selected_city_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"cities",
+										"{{selected_city_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base}}/admin/cities/{{selected_city_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"cities",
+										"{{selected_city_id}}"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"auth": {
+						"type": "bearer",
+						"bearer": [
+							{
+								"key": "undefined",
+								"type": "any"
+							}
+						]
+					},
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Districts",
+					"item": [
+						{
+							"name": "List",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const response = JSON.parse(responseBody);",
+											"if (response.items.length > 0) {",
+											"    pm.collectionVariables.set(\"selected_district_id\", response.items[0].id);",
+											"}",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{base}}/admin/districts",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"districts"
+									],
+									"query": [
+										{
+											"key": "cityId",
+											"value": "{{selected_city_id}}",
+											"disabled": true
+										},
+										{
+											"key": "q",
+											"value": "be",
+											"disabled": true
+										},
+										{
+											"key": "size",
+											"value": "20",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "sortBy",
+											"value": "name",
+											"disabled": true
+										},
+										{
+											"key": "sort",
+											"value": "asc",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const locationParts = pm.response.headers.get('Location').split('/');",
+											"pm.collectionVariables.set(\"selected_district_id\", locationParts[locationParts.length - 1]);",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"cityId\": \"{{selected_city_id}}\",\n    \"name\": \"NEW DISTRICT\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base}}/admin/districts",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"districts"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Show",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base}}/admin/districts/{{selected_district_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"districts",
+										"{{selected_district_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"cityId\": \"{{selected_city_id}}\",\n    \"name\": \"NEW DISTRICT\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base}}/admin/districts/{{selected_district_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"districts",
+										"{{selected_district_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base}}/admin/districts/{{selected_district_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"districts",
+										"{{selected_district_id}}"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"auth": {
+						"type": "bearer",
+						"bearer": [
+							{
+								"key": "undefined",
+								"type": "any"
+							}
+						]
+					},
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Categories",
+					"item": [
+						{
+							"name": "List",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const response = JSON.parse(responseBody);",
+											"pm.collectionVariables.set(\"selected_category_id\", response.items[0].id);",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{base}}/admin/categories?q=en",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"categories"
+									],
+									"query": [
+										{
+											"key": "isActive",
+											"value": "true",
+											"disabled": true
+										},
+										{
+											"key": "q",
+											"value": "en"
+										},
+										{
+											"key": "size",
+											"value": "20",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "sortBy",
+											"value": "name",
+											"disabled": true
+										},
+										{
+											"key": "sort",
+											"value": "asc",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Sort - Up",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{base}}/admin/categories/{{selected_category_id}}/up",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"categories",
+										"{{selected_category_id}}",
+										"up"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Sort - Down",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{base}}/admin/categories/{{selected_category_id}}/down",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"categories",
+										"{{selected_category_id}}",
+										"down"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const locationParts = pm.response.headers.get('Location').split('/');",
+											"pm.collectionVariables.set(\"selected_category_id\", locationParts[locationParts.length - 1]);",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"New Category\",\n    \"description\": \"Lorem ipsum\",\n    \"content\": \"Lorem Ipsum dolor sit amet etc.\",\n    \"isActive\": true\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base}}/admin/categories",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"categories"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Show",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base}}/admin/categories/{{selected_category_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"categories",
+										"{{selected_category_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"New Category\",\n    \"description\": \"Lorem ipsum\",\n    \"isActive\": true\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base}}/admin/categories/{{selected_category_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"categories",
+										"{{selected_category_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base}}/admin/categories/{{selected_category_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"categories",
+										"{{selected_category_id}}"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"auth": {
+						"type": "bearer",
+						"bearer": [
+							{
+								"key": "undefined",
+								"type": "any"
+							}
+						]
+					},
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Demands",
+					"item": [
+						{
+							"name": "List",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const response = JSON.parse(responseBody);",
+											"if (response.items.length > 0) {",
+											"    pm.collectionVariables.set(\"selected_demand_id\", response.items[0].id);",
+											"}",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{base}}/admin/demands",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"demands"
+									],
+									"query": [
+										{
+											"key": "userId",
+											"value": "{{selected_user_id}}",
+											"disabled": true
+										},
+										{
+											"key": "categoryIds",
+											"value": "{{selected_category_id}}",
+											"disabled": true
+										},
+										{
+											"key": "addressIds",
+											"value": "{{selected_address_id}}",
+											"disabled": true
+										},
+										{
+											"key": "statuses",
+											"value": "WAITING,APPROVED,REJECTED",
+											"disabled": true
+										},
+										{
+											"key": "q",
+											"value": "lorem",
+											"disabled": true
+										},
+										{
+											"key": "size",
+											"value": "20",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "sortBy",
+											"value": "createdAt",
+											"disabled": true
+										},
+										{
+											"key": "sort",
+											"value": "desc",
+											"disabled": true
+										},
+										{
+											"key": "beginDate",
+											"value": "2022-11-08T01:30:00",
+											"disabled": true
+										},
+										{
+											"key": "endDate",
+											"value": "2022-11-08T02:30:00",
+											"disabled": true
+										},
+										{
+											"key": "createdAtStart",
+											"value": "2022-11-07T15:00:00",
+											"disabled": true
+										},
+										{
+											"key": "createdAtEnd",
+											"value": "2022-11-08T00:00:00",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Show",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base}}/admin/demands/{{selected_demand_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"demands",
+										"{{selected_demand_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"categoryId\": \"{{selected_category_id}}\",\n    \"addressId\": \"{{selected_address_id}}\",\n    \"title\": \"Lorem\",\n    \"content\": \"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam tincidunt consectetur urna. Nam hendrerit, tortor vitae facilisis sodales, tortor ante molesti\",\n    \"beginDate\": \"2022-11-08T01:30:00\",\n    \"endDate\": \"2022-11-08T02:30:00\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base}}/admin/demands/{{selected_demand_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"demands",
+										"{{selected_demand_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Confirmation",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"status\": \"APPROVED\",\n    \"statusMessage\": \"Test\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base}}/admin/demands/{{selected_demand_id}}/confirm",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"demands",
+										"{{selected_demand_id}}",
+										"confirm"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base}}/admin/demands/{{selected_demand_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"demands",
+										"{{selected_demand_id}}"
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Company",
+					"item": [
+						{
+							"name": "List",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"const response = JSON.parse(responseBody);",
+											"if (response.items.length > 0) {",
+											"    pm.collectionVariables.set(\"selected_demand_id\", response.items[0].id);",
+											"}",
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{base}}/admin/companies",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"companies"
+									],
+									"query": [
+										{
+											"key": "employees",
+											"value": "f6317dcc-2811-455f-aeae-5ad94236c3aa",
+											"disabled": true
+										},
+										{
+											"key": "q",
+											"value": "lorem",
+											"disabled": true
+										},
+										{
+											"key": "size",
+											"value": "20",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "sortBy",
+											"value": "createdAt",
+											"disabled": true
+										},
+										{
+											"key": "sort",
+											"value": "desc",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Show",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base}}/admin/companies/{{selected_company_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"companies",
+										"{{selected_company_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"url": {
+									"raw": "{{base}}/admin/companies/332395c6-afc4-4f9f-9e86-cbd9a7333a13?status=APPROVED",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"admin",
+										"companies",
+										"332395c6-afc4-4f9f-9e86-cbd9a7333a13"
+									],
+									"query": [
+										{
+											"key": "status",
+											"value": "APPROVED"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									""
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Dashboard",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base}}/admin/dashboard",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"admin",
+								"dashboard"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Login - User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = JSON.parse(responseBody)",
+									"pm.collectionVariables.set(\"token\", response.token)",
+									"pm.collectionVariables.set(\"refres_token\", response.refreshToken)",
+									"pm.collectionVariables.set(\"selected_user_id\", response.user.id)",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"user@example.com\",\n    \"password\": \"Secret1.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/auth/login",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login - Admin",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = JSON.parse(responseBody);",
+									"pm.collectionVariables.set(\"token\", response.token);",
+									"pm.collectionVariables.set(\"refres_token\", response.refreshToken);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@example.com\",\n    \"password\": \"Secret1.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/auth/login",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login - Consultant",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = JSON.parse(responseBody);",
+									"pm.collectionVariables.set(\"token\", response.token);",
+									"pm.collectionVariables.set(\"refres_token\", response.refreshToken);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"consultant@example.com\",\n    \"password\": \"Secret1.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/auth/login",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login - Consultant2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = JSON.parse(responseBody);",
+									"pm.collectionVariables.set(\"token\", response.token);",
+									"pm.collectionVariables.set(\"refres_token\", response.refreshToken);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"consultant2@example.com\",\n    \"password\": \"Secret1.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/auth/login",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = JSON.parse(responseBody);",
+									"pm.collectionVariables.set(\"token\", response.token);",
+									"pm.collectionVariables.set(\"refres_token\", response.refreshToken);",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"token\": \"{{refres_token}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/auth/refresh",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"auth",
+								"refresh"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"user@example.com\",\n    \"password\": \"Secret1.\",\n    \"passwordConfirm\": \"Secret1.\",\n    \"title\": \"Dr.\",\n    \"name\": \"John\",\n    \"lastName\": \"DOE\",\n    \"gender\": \"MALE\",\n    \"birthDate\": \"1983-11-16\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/auth/register",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Resend activation e-mail",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"user@example.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/auth/resend-email-activation",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"auth",
+								"resend-email-activation"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Activate - E-mail",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base}}/auth/activate-email/CO7Ebz4V18wPtipP7MdfwWPoS6W5ygEqcvUTm963Ga89NdbuJTRqXSvAkmDJgMfd",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"auth",
+								"activate-email",
+								"CO7Ebz4V18wPtipP7MdfwWPoS6W5ygEqcvUTm963Ga89NdbuJTRqXSvAkmDJgMfd"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Account",
+			"item": [
+				{
+					"name": "Avatar",
+					"item": [
+						{
+							"name": "Avatar",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "file",
+											"type": "file",
+											"src": "/Users/mews/Downloads/avatar.jpg"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base}}/account/avatar",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"account",
+										"avatar"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete avatar",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base}}/account/avatar",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"account",
+										"avatar"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Me",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base}}/account/me",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"account",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Profile",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"user@example.com\",\n    \"gsm\": \"+905321234567\",\n    \"title\": \"Dr.\",\n    \"name\": \"John\",\n    \"lastName\": \"DOE\",\n    \"gender\": \"MALE\",\n    \"birthDate\": \"1983-11-16\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/account/profile",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"account",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"oldPassword\": \"Secret1..\",\n    \"password\": \"Secret1.\",\n    \"passwordConfirm\": \"Secret1.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/account/password",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"account",
+								"password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update e-mail",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"password\": \"Secret1.\",\n    \"email\": \"user@example.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/account/email",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"account",
+								"email"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Gsm",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"password\": \"Secret1.\",\n    \"gsm\": \"+905320000000\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/account/gsm",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"account",
+								"gsm"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Activate e-mail",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"token\": \"BPDgbSaHKml2WO1Qe8ZCw4zRwjhYJUe42KrBlrIiCoq4OoEuaW68L3lEhFN5mujV\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/account/activate-gsm",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"account",
+								"activate-gsm"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Resend Gsm Activation",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base}}/account/resend-gsm-activation",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"account",
+								"resend-gsm-activation"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Activate Gsm",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"token\": 108949\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/account/activate-gsm",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"account",
+								"activate-gsm"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Gsm",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base}}/account/gsm",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"account",
+								"gsm"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Addresses",
+			"item": [
+				{
+					"name": "List",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = JSON.parse(responseBody);",
+									"if (response.items.length > 0) {",
+									"    pm.collectionVariables.set(\"selected_address_id\", response.items[0].id);",
+									"}",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base}}/addresses",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"addresses"
+							],
+							"query": [
+								{
+									"key": "cityId",
+									"value": "{{selected_city_id}}",
+									"disabled": true
+								},
+								{
+									"key": "districtId",
+									"value": "{{selected_district_id}}",
+									"disabled": true
+								},
+								{
+									"key": "q",
+									"value": "home",
+									"disabled": true
+								},
+								{
+									"key": "size",
+									"value": "20",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "sortBy",
+									"value": "name",
+									"disabled": true
+								},
+								{
+									"key": "sort",
+									"value": "desc",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const locationParts = pm.response.headers.get('Location').split('/');",
+									"    pm.collectionVariables.set(\"selected_address_id\", locationParts[locationParts.length - 1]);",
+									"}",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Home\",\n    \"cityId\": \"{{selected_city_id}}\",\n    \"districtId\": \"{{selected_district_id}}\",\n    \"address\": \"123 Main St.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/addresses",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"addresses"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Show",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base}}/addresses/{{selected_address_id}}",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"addresses",
+								"{{selected_address_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Home\",\n    \"cityId\": \"{{selected_city_id}}\",\n    \"districtId\": \"{{selected_district_id}}\",\n    \"address\": \"123 Main St.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/addresses/{{selected_address_id}}",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"addresses",
+								"{{selected_address_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base}}/addresses/{{selected_address_id}}",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"addresses",
+								"{{selected_address_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Demands",
+			"item": [
+				{
+					"name": "List",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = JSON.parse(responseBody);",
+									"if (response.items.length > 0) {",
+									"    pm.collectionVariables.set(\"selected_demand_id\", response.items[0].id);",
+									"}",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base}}/demands?userId={{selected_user_id}}",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"demands"
+							],
+							"query": [
+								{
+									"key": "userId",
+									"value": "{{selected_user_id}}"
+								},
+								{
+									"key": "categoryIds",
+									"value": "{{selected_category_id}}",
+									"disabled": true
+								},
+								{
+									"key": "addressIds",
+									"value": "{{selected_address_id}}",
+									"disabled": true
+								},
+								{
+									"key": "statuses",
+									"value": "WAITING,APPROVED,REJECTED",
+									"disabled": true
+								},
+								{
+									"key": "q",
+									"value": "lorem",
+									"disabled": true
+								},
+								{
+									"key": "size",
+									"value": "20",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "sortBy",
+									"value": "createdAt",
+									"disabled": true
+								},
+								{
+									"key": "sort",
+									"value": "desc",
+									"disabled": true
+								},
+								{
+									"key": "beginDate",
+									"value": "2022-11-08T01:30:00",
+									"disabled": true
+								},
+								{
+									"key": "endDate",
+									"value": "2022-11-08T02:30:00",
+									"disabled": true
+								},
+								{
+									"key": "createdAtStart",
+									"value": "2022-11-07T15:00:00",
+									"disabled": true
+								},
+								{
+									"key": "createdAtEnd",
+									"value": "2022-11-08T00:00:00",
+									"disabled": true
+								},
+								{
+									"key": "locationIds",
+									"value": "697399ef-e4da-4c60-92bc-fd113b2d86f6",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = JSON.parse(responseBody);",
+									"if (pm.response.code === 201) {",
+									"    pm.collectionVariables.set(\"selected_demand_id\", response.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"categoryId\": \"{{selected_category_id}}\",\n    \"addressId\": \"{{selected_address_id}}\",\n    \"title\": \"Lorem\",\n    \"content\": \"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam tincidunt consectetur urna. Nam hendrerit, tortor vitae facilisis sodales, tortor ante molesti\",\n    \"beginDate\": \"2022-11-08T01:30:00\",\n    \"endDate\": \"2022-11-08T02:30:00\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/demands",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"demands"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Show",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base}}/demands/{{selected_demand_id}}",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"demands",
+								"{{selected_demand_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"categoryId\": \"{{selected_category_id}}\",\n    \"addressId\": \"87a313cd-a854-4010-bf0e-3cd81284c50b\",\n    \"title\": \"{{$randomJobTitle}}\",\n    \"content\": \"{{$randomLoremParagraph}}\",\n    \"beginDate\": \"2021-02-24T15:45:00\",\n    \"endDate\": \"2023-02-24T15:45:00\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/demands/{{selected_demand_id}}",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"demands",
+								"{{selected_demand_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base}}/demands/{{selected_demand_id}}",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"demands",
+								"{{selected_demand_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "offers",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = JSON.parse(responseBody);",
+									"pm.collectionVariables.set(\"selected_offer_id\", response[0].id);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base}}/demands/{{selected_demand_id}}/offers",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"demands",
+								"{{selected_demand_id}}",
+								"offers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "confirmation",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"WAITING\",\n    \"statusMessage\": \"statusMessage\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/demands/{{selected_demand_id}}/{{selected_offer_id}}/confirmation",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"demands",
+								"{{selected_demand_id}}",
+								"{{selected_offer_id}}",
+								"confirmation"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "complete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base}}/demands/{{selected_demand_id}}/complete",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"demands",
+								"{{selected_demand_id}}",
+								"complete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "cancel",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base}}/demands/{{selected_demand_id}}/cancel",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"demands",
+								"{{selected_demand_id}}",
+								"cancel"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Company",
+			"item": [
+				{
+					"name": "Locations",
+					"item": [
+						{
+							"name": "create",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"if (pm.response.code === 201) {",
+											"    const response = JSON.parse(responseBody);",
+											"    pm.collectionVariables.set(\"selected_location_id\", response.id);",
+											"}"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"{{$randomCompanyName}}\",\n    \"description\": \"{{$randomLoremParagraph}}\",\n    \"cityId\": \"{{selected_city_id}}\",\n    \"districtId\": \"{{selected_district_id}}\",\n    \"categories\": [\n        \"ddd2edb7-603f-4389-936d-d182beff94ca\",\n        \"43f74e8e-076f-4ec4-a1c0-6b03ba010c33\"\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base}}/companies/{{selected_company_id}}/locations",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"companies",
+										"{{selected_company_id}}",
+										"locations"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "List",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base}}/companies/{{selected_company_id}}/locations",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"companies",
+										"{{selected_company_id}}",
+										"locations"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"{{$randomCompanyName}}\",\n    \"description\": \"{{$randomLoremParagraph}}\",\n    \"cityId\": \"{{selected_city_id}}\",\n    \"districtId\": \"{{selected_district_id}}\",\n    \"categories\": [\n        \"{{selected_category_id}}\"\n    ],\n    \"isActive\": {{$randomBoolean}}\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base}}/companies/{{selected_company_id}}/locations/{{selected_location_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"companies",
+										"{{selected_company_id}}",
+										"locations",
+										"{{selected_location_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											""
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"{{$randomCompanyName}}\",\n    \"description\": \"{{$randomLoremParagraph}}\",\n    \"cityId\": \"{{selected_city_id}}\",\n    \"districtId\": \"{{selected_district_id}}\",\n    \"categories\": [\n        \"{{selected_category_id}}\"\n    ],\n    \"isActive\": {{$randomBoolean}}\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base}}/companies/{{selected_company_id}}/locations/{{selected_location_id}}",
+									"host": [
+										"{{base}}"
+									],
+									"path": [
+										"companies",
+										"{{selected_company_id}}",
+										"locations",
+										"{{selected_location_id}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Create",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = JSON.parse(responseBody);",
+									"    pm.collectionVariables.set(\"selected_company_id\", response.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"cityId\": \"{{selected_city_id}}\",\n    \"districtId\": \"{{selected_district_id}}\",\n    \"name\": \"{{$randomCompanyName}}\",\n    \"description\": \"{{$randomLoremParagraph}}\",\n    \"address\": \"{{$randomStreetAddress}}\",\n    \"tax_office\": \"{{$randomStreetAddress}}\",\n    \"tax_number\": \"{{$randomPhoneNumber}}\",\n    \"locations\": [\n        {\n            \"name\": \"{{$randomCompanyName}}\",\n            \"description\": \"{{$randomLoremParagraph}}\",\n            \"cityId\": \"{{selected_city_id}}\",\n            \"districtId\": \"{{selected_district_id}}\",\n            \"categories\": [\n                \"43f74e8e-076f-4ec4-a1c0-6b03ba010c33\",\n                \"ddd2edb7-603f-4389-936d-d182beff94ca\",\n                \"ddd2edb7-603f-4389-936d-d182beff94ca\"\n            ]\n        }\n    ],\n    \"categories\": [\n        \"2b2a07d3-da97-4b44-9894-025b3605e133\"\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/companies",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"companies"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Show",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base}}/companies/{{selected_company_id}}",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"companies",
+								"{{selected_company_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"cityId\": \"{{selected_city_id}}\",\n    \"districtId\": \"{{selected_district_id}}\",\n    \"name\": \"{{$randomCompanyName}}\",\n    \"description\": \"{{$randomLoremParagraph}}\",\n    \"address\": \"{{$randomStreetAddress}}\",\n    \"tax_office\": \"{{$randomStreetAddress}}\",\n    \"tax_number\": \"{{$randomPhoneNumber}}\",\n    \"categories\": [\n        \"99337b62-cc72-4586-95b2-592c3a9f6aba\",\n        \"7cb2d622-3297-4ac4-b3c1-a47fdad4e6a1\"\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/companies/{{selected_company_id}}",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"companies",
+								"{{selected_company_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Offer",
+			"item": [
+				{
+					"name": "List",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = JSON.parse(responseBody);",
+									"if (response.items.length > 0) {",
+									"    pm.collectionVariables.set(\"selected_offer_id\", response.items[0].id);",
+									"}",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base}}/offers",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"offers"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "lorem",
+									"disabled": true
+								},
+								{
+									"key": "size",
+									"value": "20",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "sortBy",
+									"value": "createdAt",
+									"disabled": true
+								},
+								{
+									"key": "sort",
+									"value": "desc",
+									"disabled": true
+								},
+								{
+									"key": "demandId",
+									"value": "35178493-e573-48e3-b8af-4a48f1789d3b",
+									"disabled": true
+								},
+								{
+									"key": "companyId",
+									"value": "8dbd22f7-718b-42f1-a2ba-40efd8219ea4",
+									"disabled": true
+								},
+								{
+									"key": "price",
+									"value": "56.99",
+									"disabled": true
+								},
+								{
+									"key": "statuses",
+									"value": "ACCEPTED,REJECTED",
+									"disabled": true
+								},
+								{
+									"key": "categoryIds",
+									"value": "{{selected_category_id}}",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = JSON.parse(responseBody);",
+									"if (pm.response.code === 201) {",
+									"    pm.collectionVariables.set(\"selected_offer_id\", response.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"demandId\": \"{{selected_demand_id}}\",\n    \"companyId\": \"ee8bbb2b-849e-4974-b31e-73846888e3e1\",\n    \"price\": 123\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/offers",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"offers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Show",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{base}}/offers/{{selected_offer_id}}",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"offers",
+								"{{selected_offer_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "cancel",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"message\": \"this offer is cancelled\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/offers/{{selected_offer_id}}",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"offers",
+								"{{selected_offer_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Media",
+			"item": [
+				{
+					"name": "Picture",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base}}/media/picture/show/avatars/photo.jpeg",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"media",
+								"picture",
+								"show",
+								"avatars",
+								"photo.jpeg"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Thumbnail",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base}}/media/picture/300/300/photo.jpeg",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"media",
+								"picture",
+								"300",
+								"300",
+								"photo.jpeg"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Download",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base}}/media/download/files/fix.xlsx",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"media",
+								"download",
+								"files",
+								"fix.xlsx"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Shared",
+			"item": [
+				{
+					"name": "Cities",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = JSON.parse(responseBody);",
+									"if (response.length > 0) {",
+									"    pm.collectionVariables.set(\"selected_city_id\", response[0].id);",
+									"}",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base}}/shared/cities",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"shared",
+								"cities"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Districts",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = JSON.parse(responseBody);",
+									"if (response.length > 0) {",
+									"    pm.collectionVariables.set(\"selected_district_id\", response[0].id);",
+									"}",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base}}/shared/cities/{{selected_city_id}}/districts",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"shared",
+								"cities",
+								"{{selected_city_id}}",
+								"districts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Categories",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = JSON.parse(responseBody);",
+									"if (response.length > 0) {",
+									"    pm.collectionVariables.set(\"selected_category_id\", response[0].id);",
+									"    pm.collectionVariables.set(\"selected_category_slug\", response[0].slug);",
+									"}",
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base}}/shared/categories",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"shared",
+								"categories"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Category by id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base}}/shared/categories/{{selected_category_id}}",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"shared",
+								"categories",
+								"{{selected_category_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Category by slug",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base}}/shared/categories/{{selected_category_slug}}",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"shared",
+								"categories",
+								"{{selected_category_slug}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Employee",
+			"item": [
+				{
+					"name": "Create",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"osvaldo.zboncak58@ethereal.email\",\n    \"password\": \"Secret1.\",\n    \"passwordConfirm\": \"Secret1.\",\n    \"title\": \"{{$randomJobTitle}}\",\n    \"name\": \"{{$randomFirstName}}\",\n    \"lastName\": \"{{$randomLastName}}\",\n    \"gender\": \"MALE\",\n    \"birthDate\": \"1983-11-16\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base}}/employees",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"employees"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base}}/employees",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"employees"
+							],
+							"query": [
+								{
+									"key": "size",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "sortBy",
+									"value": "id",
+									"disabled": true
+								},
+								{
+									"key": "sort",
+									"value": "desc",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base}}/employees/f83eaebd-81b0-4bbb-8723-6a5683889bc5",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"employees",
+								"f83eaebd-81b0-4bbb-8723-6a5683889bc5"
+							],
+							"query": [
+								{
+									"key": "size",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "2",
+									"disabled": true
+								},
+								{
+									"key": "sortBy",
+									"value": "id",
+									"disabled": true
+								},
+								{
+									"key": "sort",
+									"value": "desc",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "invite",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base}}/employees/invite/{{invite_id}}",
+							"host": [
+								"{{base}}"
+							],
+							"path": [
+								"employees",
+								"invite",
+								"{{invite_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			},
+			{
+				"key": "undefined",
+				"type": "any"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base",
+			"value": "http://127.0.0.1:8080/v1",
+			"type": "string"
+		},
+		{
+			"key": "last_created_user_id",
+			"value": ""
+		},
+		{
+			"key": "token",
+			"value": ""
+		},
+		{
+			"key": "refres_token",
+			"value": ""
+		},
+		{
+			"key": "selected_city_id",
+			"value": ""
+		},
+		{
+			"key": "selected_district_id",
+			"value": ""
+		},
+		{
+			"key": "selected_address_id",
+			"value": ""
+		},
+		{
+			"key": "selected_category_id",
+			"value": ""
+		},
+		{
+			"key": "selected_category_slug",
+			"value": ""
+		},
+		{
+			"key": "selected_demand_id",
+			"value": ""
+		},
+		{
+			"key": "selected_user_id",
+			"value": ""
+		},
+		{
+			"key": "selected_offer_id",
+			"value": ""
+		},
+		{
+			"key": "selected_company_id",
+			"value": ""
+		},
+		{
+			"key": "selected_location_id",
+			"value": ""
+		},
+		{
+			"key": "invite_id",
+			"value": ""
+		}
+	]
+}

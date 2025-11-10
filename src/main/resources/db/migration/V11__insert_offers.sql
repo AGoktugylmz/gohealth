@@ -1,0 +1,34 @@
+INSERT INTO public.offers (id, created_at, updated_at, cancel_at, cancel_message, price, status, transaction_at, company_id, demand_id, updated_by_id, employee_id)
+    VALUES ('b8258619-0624-4ad5-a50c-fe872b2a8963', '2023-07-07 15:36:50.670918', '2023-07-07 15:36:50.670921', NULL, NULL, 1.00, 'CANCELLED', '2023-07-07 15:36:50.666428', '9b66b50a-8f76-4698-845d-c52e17d7e356', '6f162b1d-a35c-4a6e-ae84-b8f21863e270', NULL, NULL);
+INSERT INTO public.offers (id, created_at, updated_at, cancel_at, cancel_message, price, status, transaction_at, company_id, demand_id, updated_by_id, employee_id)
+    VALUES ('39072c4a-6418-49e7-bebc-2065f97530ae', '2023-07-07 15:36:50.673734', '2023-07-07 15:36:50.673736', NULL, NULL, 108.00, 'ACCEPTED', '2023-07-07 15:36:50.666475', '9b66b50a-8f76-4698-845d-c52e17d7e356', '48a0f2ad-1849-457b-a59e-f27ba21fb1ff', NULL, 'c9cc1d0b-6d06-42c0-9174-4b16ffa40af3');
+INSERT INTO public.offers (id, created_at, updated_at, cancel_at, cancel_message, price, status, transaction_at, company_id, demand_id, updated_by_id, employee_id)
+    VALUES ('d48161ac-9c75-441f-a4f1-03a48316b613', '2023-07-17 15:23:34.999028', '2023-07-17 15:23:34.999043', NULL, NULL, 333.00, 'ACCEPTED', NULL, '126e8d23-15c8-4fcd-a51f-e464527ec709', '85c196cc-8110-416e-9f2c-4be4cd879e28', NULL, '67d278f4-0871-4bf8-a66e-9c17797375d8');
+INSERT INTO public.offers (id, created_at, updated_at, cancel_at, cancel_message, price, status, transaction_at, company_id, demand_id, updated_by_id, employee_id)
+    VALUES ('65853324-5768-48f6-98ad-764852edef99', '2023-07-20 22:28:22.217719', '2023-07-20 22:28:22.217735', NULL, NULL, 275.00, 'WAITING', NULL, 'e2478ef1-b559-40c1-82bb-43e1f6a21f15', '57d2b6e2-3e93-41f3-9132-7db53031d9ef', NULL, NULL);
+INSERT INTO public.offers (id, created_at, updated_at, cancel_at, cancel_message, price, status, transaction_at, company_id, demand_id, updated_by_id, employee_id)
+    VALUES ('71bd4d7f-0d31-4b70-aa22-1b109bab6dfa', '2023-07-20 22:32:01.501893', '2023-07-20 22:32:01.501901', NULL, NULL, 325.00, 'WAITING', NULL, 'fd547518-cd70-4c21-bfc3-77333802120b', '57d2b6e2-3e93-41f3-9132-7db53031d9ef', NULL, NULL);
+INSERT INTO public.offers (id, created_at, updated_at, cancel_at, cancel_message, price, status, transaction_at, company_id, demand_id, updated_by_id, employee_id)
+    VALUES ('ae93e8c2-8f32-4922-8161-8d9407a78e86', '2023-07-20 22:54:45.175104', '2023-07-20 22:57:29.787762', NULL, NULL, 95.00, 'ACCEPTED', NULL, '9d58b149-0afc-4239-bd8f-cef9eb103526', 'afc092fc-42fd-47bd-879b-2d2671d49440', 'c0183d11-9c43-4db2-920a-8acb2136ee50', NULL);
+INSERT INTO public.offers (id, created_at, updated_at, cancel_at, cancel_message, price, status, transaction_at, company_id, demand_id, updated_by_id, employee_id)
+    VALUES ('55653af4-d106-4301-928e-04215a446d1d', '2023-07-20 22:54:03.860806', '2023-07-20 23:00:01.793122', NULL, NULL, 125.00, 'REJECTED', NULL, 'fd547518-cd70-4c21-bfc3-77333802120b', 'afc092fc-42fd-47bd-879b-2d2671d49440', 'c0183d11-9c43-4db2-920a-8acb2136ee50', NULL);
+INSERT INTO public.offers (id, created_at, updated_at, cancel_at, cancel_message, price, status, transaction_at, company_id, demand_id, updated_by_id, employee_id)
+    VALUES ('652fbd1d-764c-461f-9dc8-9db8037dfa01', '2023-07-20 22:44:40.043752', '2023-07-20 23:02:02.492771', NULL, NULL, 245.00, 'ACCEPTED', NULL, 'e2478ef1-b559-40c1-82bb-43e1f6a21f15', '62f42cfa-f642-48e6-b6bb-c427135a6f39', 'c0183d11-9c43-4db2-920a-8acb2136ee50', NULL);
+INSERT INTO public.offers (id, created_at, updated_at, cancel_at, cancel_message, price, status, transaction_at, company_id, demand_id, updated_by_id, employee_id)
+    VALUES ('71a614ee-f7a9-45c3-9b0a-08677db7b2b3', '2023-07-20 22:43:56.53703', '2023-07-20 23:02:34.631115', NULL, NULL, 200.00, 'CANCELLED', NULL, 'a03115a3-2167-432b-81e0-301fa96c1eb4', '62f42cfa-f642-48e6-b6bb-c427135a6f39', 'c0183d11-9c43-4db2-920a-8acb2136ee50', NULL);
+INSERT INTO public.offers (id, created_at, updated_at, cancel_at, cancel_message, price, status, transaction_at, company_id, demand_id, updated_by_id, employee_id)
+    VALUES ('eb07348e-4fb4-4d9a-aabc-d8ce67f910a1', '2023-07-20 22:38:33.875013', '2023-07-20 23:04:57.14515', NULL, NULL, 385.00, 'FINISHED', NULL, '9d58b149-0afc-4239-bd8f-cef9eb103526', '7347ebf7-07f6-4383-8260-fda7025ecbf7', 'c0183d11-9c43-4db2-920a-8acb2136ee50', NULL);
+INSERT INTO public.offers (id, created_at, updated_at, cancel_at, cancel_message, price, status, transaction_at, company_id, demand_id, updated_by_id, employee_id)
+    VALUES ('4c2291f6-6f09-424e-b3e4-b8e2df73b2f9', '2023-07-20 22:38:00.326837', '2023-07-20 23:05:42.424786', NULL, NULL, 450.00, 'REJECTED', NULL, 'fd547518-cd70-4c21-bfc3-77333802120b', '7347ebf7-07f6-4383-8260-fda7025ecbf7', 'c0183d11-9c43-4db2-920a-8acb2136ee50', NULL);
+INSERT INTO public.offers (id, created_at, updated_at, cancel_at, cancel_message, price, status, transaction_at, company_id, demand_id, updated_by_id, employee_id)
+    VALUES ('d0526bb5-b5a3-497d-8d0c-ae280a405b9f', '2023-07-20 22:06:29.956037', '2023-07-20 23:09:10.532028', NULL, NULL, 230.00, 'ACCEPTED', NULL, '9d58b149-0afc-4239-bd8f-cef9eb103526', '7a52e862-e4de-4266-87cb-2c507a9feec7', 'c0183d11-9c43-4db2-920a-8acb2136ee50', NULL);
+INSERT INTO public.offers (id, created_at, updated_at, cancel_at, cancel_message, price, status, transaction_at, company_id, demand_id, updated_by_id, employee_id)
+    VALUES ('021cfa88-679c-4902-bfce-b12e4a7729ec', '2023-07-20 22:19:19.775948', '2023-07-20 23:09:33.023094', NULL, NULL, 500.00, 'REJECTED', NULL, 'a03115a3-2167-432b-81e0-301fa96c1eb4', '7a52e862-e4de-4266-87cb-2c507a9feec7', 'c0183d11-9c43-4db2-920a-8acb2136ee50', NULL);
+INSERT INTO public.offers (id, created_at, updated_at, cancel_at, cancel_message, price, status, transaction_at, company_id, demand_id, updated_by_id, employee_id)
+    VALUES ('03577771-ea1c-4b1b-85db-7e5ec1cd9b0e', '2023-07-20 21:47:28.316953', '2023-07-20 23:10:30.97675', NULL, NULL, 180.00, 'FINISHED', NULL, 'a03115a3-2167-432b-81e0-301fa96c1eb4', '1d5774f9-15c2-4eb0-8ae4-4fa01cbdf53b', 'c0183d11-9c43-4db2-920a-8acb2136ee50', NULL);
+INSERT INTO public.offers (id, created_at, updated_at, cancel_at, cancel_message, price, status, transaction_at, company_id, demand_id, updated_by_id, employee_id)
+    VALUES ('dc50aa39-46bc-49a2-b99b-f814810f9090', '2023-07-20 21:49:16.252253', '2023-07-20 23:11:03.857097', NULL, NULL, 199.00, 'CANCELLED', NULL, 'e2478ef1-b559-40c1-82bb-43e1f6a21f15', '1d5774f9-15c2-4eb0-8ae4-4fa01cbdf53b', 'c0183d11-9c43-4db2-920a-8acb2136ee50', NULL);
+
+INSERT INTO public.offer_updates (offer_id, updates) VALUES ('39072c4a-6418-49e7-bebc-2065f97530ae', 'message1');
+INSERT INTO public.offer_updates (offer_id, updates) VALUES ('39072c4a-6418-49e7-bebc-2065f97530ae', 'message2');
+INSERT INTO public.offer_updates (offer_id, updates) VALUES ('d48161ac-9c75-441f-a4f1-03a48316b613', 'message3');

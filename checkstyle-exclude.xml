@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE suppressions PUBLIC
+        "-//Checkstyle//DTD SuppressionFilter Configuration 1.0//EN"
+        "https://checkstyle.org/dtds/suppressions_1_0.dtd">
+
+<suppressions>
+    <suppress files="com.cosmosboard.gohealth.MainApplication" checks="."/>
+    <suppress files="com.cosmosboard.gohealth.Seeder" checks="."/>
+
+    <suppress files="com.cosmosboard.gohealth.controller.DemandController" checks="ParameterNumber"/>
+    <suppress files="com.cosmosboard.gohealth.controller.admin.DemandController" checks="ParameterNumber"/>
+    <suppress files="com.cosmosboard.gohealth.controller.admin.UserController" checks="ParameterNumber"/>
+    <suppress files="com.cosmosboard.gohealth.service.UserService" checks="CyclomaticComplexity"/>
+    <suppress files="com.cosmosboard.gohealth.entity.specification.OfferFilterSpecification" checks="MethodLength"/>
+</suppressions>
